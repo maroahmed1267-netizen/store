@@ -1,0 +1,304 @@
+<!-- this website made by marwan ahmed mohamed ahmed -->
+<!-- my number for any comuncations -->
+<!-- 01032319749 -->
+<!--all right goes to mysteryinc.com  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title id="site-title">Haytham Eltamimi</title>   
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Cart Styles */
+    button{
+      border-radius: 6px;
+      background-color: #000000;
+      color: #fff;
+    }
+   
+    button:hover{
+      background-color: #fff;
+      color: #000000;
+    }
+    .cart-icon {
+      position: fixed; top: 30px; left: 85px;
+      background: #0f0913; color: #fff;
+      border-radius: 50%; width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 2000;
+    }
+    .cart-count { position:absolute;top:-6px;right:-6px;background:red;color:#fff;border-radius:50%;padding:2px 6px;font-size:12px; }
+    .cart-window {
+      position: fixed; top: 80px; left: 20px;
+      background: #fff; border: 1px solid #ccc; border-radius: 8px;
+      width: 300px; max-height: 400px; overflow-y: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 12px; display: none; z-index: 2001;
+    }
+    .cart-item { display:flex;justify-content:space-between;margin-bottom:6px }
+    .cart-item button { background:red;color:white;border:none;border-radius:4px;padding:2px 6px;cursor:pointer }
+    .btn-order { display:block;margin-top:10px;text-align:center;background:#010102;color:white;padding:8px;border-radius:6px;text-decoration:none }
+
+    /* Header/Footer Gradient */
+    header {
+      background: linear-gradient(to right, #35b3fc, #101eda);
+      color: white;
+      padding: 10px;
+    }
+    .hero {
+      background: linear-gradient(to right, #08293b, #08293b);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    footer{
+      background: linear-gradient(to right, #08293b, #08293b);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    h3{
+      text-decoration: none;
+    }
+
+    /* Chatbot */
+    #chatbot {
+      position: fixed; bottom: 20px; right: 20px;
+      width: 300px; background: #fff;
+      border: 1px solid #ccc; border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none; flex-direction: column;
+    }
+    #chatbot-header {
+      background: #4b0082; color: #fff;
+      padding: 8px; cursor: pointer;
+      border-radius: 8px 8px 0 0;
+    }
+    #chatbot-messages {
+      flex: 1; padding: 10px; overflow-y: auto;
+      max-height: 200px;
+    }
+    #chatbot-input {
+      display: flex;
+    }
+    #chatbot-input input {
+      flex: 1; padding: 6px;
+      border: 1px solid #ddd; border-radius: 0 0 0 8px;
+    }
+    #chatbot-input button {
+      padding: 6px; border: none;
+      background: #4b0082; color: #fff;
+      border-radius: 0 0 8px 0;
+    }
+
+    /* Language switch */
+    .lang-switch {
+      margin-left: 15px;
+      padding: 4px 8px;
+      background: #fff;
+      color: #000000;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    footer a:hover {
+      color: #ee57c8;
+      size: 30px;
+    }
+    footer img{
+      height: 70px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+    nav a:hover{
+      color: #ee57c8;
+      size: 30px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo"><a href="index.html"><img src="logo1.png" alt="Itamimi Logo"></a></div>
+  <nav>
+    <ul>
+      <li><a id="nav-home" href="#">Home</a></li>
+      <li><a id="nav-categories" href="car/categories.php">Categories</a></li>
+      <li><a id="nav-contact" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="lang-switch" onclick="toggleLang()">عربي</button>
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search products...">
+    <button id="search-btn">Search</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 id="hero-title">Welcome to Haytham  Tamimi Store</h1>
+  <p id="hero-subtitle">Technology at your fingertips</p>
+</section>
+
+<!-- PRODUCTS -->
+<main>
+  <h2 id="featured-title">Featured Products</h2>
+  <div id="product-grid" class="product-grid"></div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="logo1.png" alt="logo"></div>
+  <div class="footer-social">
+    <h3 id="follow-us">Follow Us</h3>
+    <a href="https://www.facebook.com/eltamimishop/">Facebook</a>
+    <a href="https://www.tiktok.com/@haytham_eltamimi">TikTok</a>
+    <a href="https://www.instagram.com/eltamimi_shop/?hl=en">Instagram</a>
+    <a href="https://www.youtube.com/@eltamimi_shop">YouTube</a>
+  </div>
+  <button id="backToTop">Back to top</button>
+</footer>
+
+<!-- Floating Cart -->
+<div class="cart-icon" onclick="toggleCart()">
+  🛒<span class="cart-count" id="cart-count">0</span>
+</div>
+<div class="cart-window" id="cart-window">
+  <h3>Your Cart</h3>
+  <div id="cart-items"></div>
+  <a href="car/order.php" class="btn-order">Order Now</a>
+</div>
+
+<!-- Chatbot -->
+<div id="chatbot">
+  <div id="chatbot-header" onclick="toggleChat()">Chatbot</div>
+  <div id="chatbot-messages"></div>
+  <div id="chatbot-input">
+    <input type="text" id="chat-input" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+<button style="position:fixed;bottom:20px;right:20px;z-index:2000;" onclick="toggleChat()">💬</button>
+
+<script>
+/* CART SYSTEM */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){ localStorage.setItem("cart", JSON.stringify(cart)); }
+function removeItem(idx){ cart.splice(idx,1); saveCart(); renderCart(); }
+function addToCart(id,name,price){
+  cart.push({id,name,price});
+  saveCart();
+  renderCart();
+  alert(name+" added to cart!");
+}
+function renderCart(){
+  const countEl=document.getElementById("cart-count");
+  const itemsEl=document.getElementById("cart-items");
+  countEl.textContent=cart.length;
+  itemsEl.innerHTML="";
+  cart.forEach((item,i)=>{
+    itemsEl.innerHTML+=`
+      <div class="cart-item">
+        <span>${item.name} - ${item.price} LE</span>
+        <button onclick="removeItem(${i})">X</button>
+      </div>`;
+  });
+}
+function toggleCart(){
+  const w=document.getElementById("cart-window");
+  w.style.display=w.style.display==="block"?"none":"block";
+}
+renderCart();
+
+/* LOAD PRODUCTS */
+let allProducts = [];
+async function loadProducts() {
+  try {
+   let res = await fetch("car/products.json?nocache=" + Date.now());
+allProducts = await res.json();
+    // ✅ Only show featured products on homepage
+    const featured = allProducts.filter(p => p.featured == 1);
+    displayProducts(featured);
+  } catch(e){ console.error("Failed to load products:",e); }
+}
+
+function displayProducts(products) {
+  const grid = document.getElementById("product-grid");
+  grid.innerHTML = "";
+  products.forEach((p,i)=>{
+    let card = document.createElement("div");
+    card.className="product-card";
+    card.style.border="1px solid #ccc";
+    card.style.padding="10px";
+    card.style.borderRadius="8px";
+    card.innerHTML=`
+      <a href="product.php?id=${encodeURIComponent(p.id||i)}">
+        <img src="${p.image||'placeholder.jpg'}" alt="${p.name}" style="max-width:150px;">
+        <h3>${p.name}</h3>
+      </a>
+      <p>Price: ${p.price} LE</p>
+      <button onclick="addToCart('${p.id||i}','${p.name}','${p.price}')">Add to Cart</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+loadProducts();
+
+/* SEARCH FUNCTION */
+document.getElementById("search-btn").addEventListener("click", ()=>{
+  const query = document.getElementById("search-input").value.toLowerCase();
+  const results = allProducts.filter(p =>
+    p.name.toLowerCase().includes(query) || 
+    (p.description && p.description.toLowerCase().includes(query))
+  );
+  displayProducts(results);
+});
+
+document.getElementById("search-input").addEventListener("keypress",(e)=>{
+  if(e.key==="Enter"){
+    document.getElementById("search-btn").click();
+  }
+});
+
+/* CHATBOT */
+function toggleChat(){
+  const bot=document.getElementById("chatbot");
+  bot.style.display=bot.style.display==="flex"?"none":"flex";
+}
+function sendMessage(){
+  const input=document.getElementById("chat-input");
+  const msg=input.value.trim();
+  if(!msg) return;
+  const messages=document.getElementById("chatbot-messages");
+  messages.innerHTML+=`<div><b>You:</b> ${msg}</div>`;
+  // simple bot reply
+  let reply="Sorry, I am just a demo bot 🤖";
+  if(msg.toLowerCase().includes("hello")) reply="Hello! How can I help you?";
+  if(msg.toLowerCase().includes("price")) reply="All prices are in Egyptian Pounds (LE).";
+  messages.innerHTML+=`<div><b>Bot:</b> ${reply}</div>`;
+  input.value="";
+  messages.scrollTop=messages.scrollHeight;
+}
+
+/* LANGUAGE SWITCH */
+let currentLang="en";
+function toggleLang(){
+  if(currentLang==="en"){
+    document.getElementById("hero-title").textContent="مرحبًا بكم في متجر التميمي";
+    document.getElementById("hero-subtitle").textContent="التكنولوجيا بين يديك";
+    document.getElementById("featured-title").textContent="المنتجات المميزة";
+    document.getElementById("follow-us").textContent="تابعنا";
+    document.querySelector(".lang-switch").textContent="English";
+    currentLang="ar";
+  } else {
+    document.getElementById("hero-title").textContent="Welcome to Haytham Tamimi Store";
+    document.getElementById("hero-subtitle").textContent="Technology at your fingertips";
+    document.getElementById("featured-title").textContent="Featured Products";
+    document.getElementById("follow-us").textContent="Follow Us";
+    document.querySelector(".lang-switch").textContent="عربي";
+    currentLang="en";
+  }
+}
+</script>
+</body>
+</html>
